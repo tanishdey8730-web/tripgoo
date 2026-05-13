@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripGo — Find Your Next Stay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NOTIFICATION TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">✦</span>
+    <span class="brand-name">TripGo</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="#hotels-section" class="nav-link active">Stays</a>
+    <a href="#flights-section" class="nav-link">Flights</a>
+    <a href="#trips-section" class="nav-link">Trips</a>
+    <a href="#vlogs-section" class="nav-link">Vlogs</a>
+    <a href="#destinations-section" class="nav-link">Destinations</a>
+    <a href="admin.html" class="nav-link admin-link"><i class="fa-solid fa-shield-halved"></i> Admin</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-btn" onclick="openFavorites()" title="My Favorites">
+      <i class="fa-solid fa-heart"></i>
+      <span class="icon-badge" id="favCount">0</span>
+    </button>
+    <div class="nav-lang-wrap">
+      <i class="fa-solid fa-globe"></i>
+      <select id="currency" class="lang-select" onchange="changeCurrency(this.value)">
+        <option value="INR">₹ INR</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+      </select>
+    </div>
+    <button class="btn-outline" onclick="openModal('loginModal')"><i class="fa-regular fa-user"></i> Sign In</button>
+    <button class="btn-primary" onclick="openModal('loginModal')">List property</button>
+    <button class="hamburger" onclick="toggleMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">Stays</a>
+  <a href="#">Flights</a>
+  <a href="#">Experiences</a>
+  <a href="admin.html">Admin Panel</a>
+  <a href="#" onclick="openModal('loginModal')">Sign In</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Trusted by 2M+ travellers</p>
+    <h1 class="hero-title">Where will your<br /><em>next story</em> unfold?</h1>
+    <p class="hero-sub">Search thousands of hotels, resorts, and stays worldwide.</p>
+
+    <!-- SEARCH PANEL -->
+    <div class="search-panel" id="searchPanel">
+      <div class="search-tabs">
+        <button class="stab active" onclick="setTab(this,'hotel')"><i class="fa-solid fa-bed"></i> Hotels</button>
+        <button class="stab" onclick="setTab(this,'flight')"><i class="fa-solid fa-plane-up"></i> Flights</button>
+        <button class="stab" onclick="setTab(this,'tour')"><i class="fa-solid fa-camera-retro"></i> Tours</button>
+      </div>
+
+      <div class="search-fields">
+        <div class="sfield">
+          <label><i class="fa-solid fa-location-dot"></i> Destination</label>
+          <input type="text" id="destInput" placeholder="City, hotel or country..." autocomplete="off" oninput="showSuggestions(this.value)" />
+          <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <div class="sfield">
+          <label><i class="fa-regular fa-calendar-days"></i> Check-in</label>
+          <input type="date" id="checkin" />
+        </div>
+
+        <div class="sfield">
+          <label><i class="fa-regular fa-calendar-days"></i> Check-out</label>
+          <input type="date" id="checkout" />
+        </div>
+
+        <div class="sfield">
+          <label><i class="fa-solid fa-person"></i> Guests</label>
+          <input type="number" id="guests" min="1" max="20" value="2" placeholder="Guests" />
+        </div>
+
+        <button class="btn-search" onclick="handleSearch()">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </div>
+    </div>
+
+    <div class="trending-chips">
+      <span class="chip-label"><i class="fa-solid fa-fire"></i> Trending:</span>
+      <button class="chip" onclick="quickSearch('Maldives')">Maldives</button>
+      <button class="chip" onclick="quickSearch('Bali')">Bali</button>
+      <button class="chip" onclick="quickSearch('Goa')">Goa</button>
+      <button class="chip" onclick="quickSearch('Dubai')">Dubai</button>
+      <button class="chip" onclick="quickSearch('Kashmir')">Kashmir</button>
+      <button class="chip" onclick="quickSearch('Paris')">Paris</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat"><span class="stat-num">50K+</span><span>Properties</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="stat-num">180+</span><span>Countries</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="stat-num">2M+</span><span>Reviews</span></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><span class="stat-num">4.9★</span><span>Avg. Rating</span></div>
+</div>
+
+<!-- TOP HOTELS SECTION -->
+<section class="section" id="hotels-section">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Handpicked for you</p>
+      <h2 class="section-title">Top-rated Hotels</h2>
+    </div>
+    <a href="#" class="see-all" onclick="resetHotels();return false;">Reset filters <i class="fa-solid fa-rotate-right"></i></a>
+  </div>
+
+  <!-- FILTER TOOLBAR -->
+  <div class="filter-toolbar">
+    <div class="filter-chips">
+      <button class="fchip active" data-filter="all" onclick="filterHotels('all', this)"><i class="fa-solid fa-globe"></i> All</button>
+      <button class="fchip" data-filter="luxury" onclick="filterHotels('luxury', this)"><i class="fa-solid fa-crown"></i> Luxury</button>
+      <button class="fchip" data-filter="beach" onclick="filterHotels('beach', this)"><i class="fa-solid fa-umbrella-beach"></i> Beach</button>
+      <button class="fchip" data-filter="city" onclick="filterHotels('city', this)"><i class="fa-solid fa-city"></i> City</button>
+      <button class="fchip" data-filter="budget" onclick="filterHotels('budget', this)"><i class="fa-solid fa-tag"></i> Budget</button>
+      <button class="fchip" data-filter="top" onclick="filterHotels('top', this)"><i class="fa-solid fa-star"></i> Top Rated</button>
+    </div>
+    <div class="filter-right">
+      <select id="sortSelect" class="sort-select" onchange="sortHotels(this.value)">
+        <option value="recommended">Sort: Recommended</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rating</option>
+        <option value="reviews">Most Reviewed</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cards-grid" id="hotelsGrid">
+    <!-- Injected by JS -->
+  </div>
+
+  <div class="view-more-wrap" id="viewMoreWrap" style="display:none;">
+    <p class="view-more-count" id="viewMoreCount"></p>
+    <button class="btn-view-more" onclick="loadMoreHotels()">
+      <i class="fa-solid fa-circle-plus"></i> View More Hotels
+    </button>
+  </div>
+
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <i class="fa-solid fa-binoculars"></i>
+    <h3>No hotels match your filters</h3>
+    <p>Try adjusting your search or reset to see all stays.</p>
+    <button class="btn-primary" onclick="resetHotels()">Reset Filters</button>
+  </div>
+</section>
+
+<!-- FLIGHTS SECTION -->
+<section class="section flights-section" id="flights-section">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Fly anywhere</p>
+      <h2 class="section-title">Best Flight Deals</h2>
+    </div>
+    <a href="#" class="see-all" onclick="filterFlights('all',document.querySelector('.flchip[data-filter=all]'));return false;">View all <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+
+  <div class="filter-toolbar">
+    <div class="filter-chips">
+      <button class="flchip fchip active" data-filter="all" onclick="filterFlights('all', this)"><i class="fa-solid fa-globe"></i> All</button>
+      <button class="flchip fchip" data-filter="domestic" onclick="filterFlights('domestic', this)"><i class="fa-solid fa-plane-departure"></i> Domestic</button>
+      <button class="flchip fchip" data-filter="intl" onclick="filterFlights('intl', this)"><i class="fa-solid fa-earth-asia"></i> International</button>
+      <button class="flchip fchip" data-filter="nonstop" onclick="filterFlights('nonstop', this)"><i class="fa-solid fa-bolt"></i> Non-stop</button>
+      <button class="flchip fchip" data-filter="cheap" onclick="filterFlights('cheap', this)"><i class="fa-solid fa-tag"></i> Cheapest</button>
+      <button class="flchip fchip" data-filter="business" onclick="filterFlights('business', this)"><i class="fa-solid fa-briefcase"></i> Business</button>
+    </div>
+    <div class="filter-right">
+      <select class="sort-select" onchange="sortFlights(this.value)">
+        <option value="price-asc">Sort: Price Low to High</option>
+        <option value="price-desc">Price High to Low</option>
+        <option value="duration">Shortest Duration</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="flights-grid" id="flightsGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- TRIP PACKAGES SECTION -->
+<section class="section trips-section" id="trips-section">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">All-inclusive packages</p>
+      <h2 class="section-title">Curated Trip Packages</h2>
+    </div>
+    <a href="#" class="see-all" onclick="filterTrips('all',document.querySelector('.tchip[data-filter=all]'));return false;">View all <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+
+  <div class="vlog-categories">
+    <button class="tchip vcat active" data-filter="all" onclick="filterTrips('all', this)">All</button>
+    <button class="tchip vcat" data-filter="beach" onclick="filterTrips('beach', this)"><i class="fa-solid fa-umbrella-beach"></i> Beach</button>
+    <button class="tchip vcat" data-filter="mountain" onclick="filterTrips('mountain', this)"><i class="fa-solid fa-mountain"></i> Mountain</button>
+    <button class="tchip vcat" data-filter="city" onclick="filterTrips('city', this)"><i class="fa-solid fa-city"></i> City</button>
+    <button class="tchip vcat" data-filter="luxury" onclick="filterTrips('luxury', this)"><i class="fa-solid fa-crown"></i> Luxury</button>
+    <button class="tchip vcat" data-filter="adventure" onclick="filterTrips('adventure', this)"><i class="fa-solid fa-person-hiking"></i> Adventure</button>
+    <button class="tchip vcat" data-filter="romantic" onclick="filterTrips('romantic', this)"><i class="fa-solid fa-heart"></i> Romantic</button>
+    <button class="tchip vcat" data-filter="wildlife" onclick="filterTrips('wildlife', this)"><i class="fa-solid fa-paw"></i> Wildlife</button>
+    <button class="tchip vcat" data-filter="cultural" onclick="filterTrips('cultural', this)"><i class="fa-solid fa-landmark"></i> Cultural</button>
+  </div>
+
+  <div class="trips-grid" id="tripsGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- TRAVEL VLOGS SECTION -->
+<section class="section vlogs-section" id="vlogs-section">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Get inspired</p>
+      <h2 class="section-title">Travel Vlogs &amp; Nature Stories</h2>
+    </div>
+    <a href="#" class="see-all" onclick="loadVlogs();return false;">Refresh <i class="fa-solid fa-arrows-rotate"></i></a>
+  </div>
+
+  <div class="vlog-categories">
+    <button class="vcat active" data-cat="all" onclick="filterVlogs('all', this)">All</button>
+    <button class="vcat" data-cat="nature" onclick="filterVlogs('nature', this)"><i class="fa-solid fa-tree"></i> Nature</button>
+    <button class="vcat" data-cat="mountains" onclick="filterVlogs('mountains', this)"><i class="fa-solid fa-mountain"></i> Mountains</button>
+    <button class="vcat" data-cat="beaches" onclick="filterVlogs('beaches', this)"><i class="fa-solid fa-water"></i> Beaches</button>
+    <button class="vcat" data-cat="cities" onclick="filterVlogs('cities', this)"><i class="fa-solid fa-city"></i> Cities</button>
+    <button class="vcat" data-cat="wildlife" onclick="filterVlogs('wildlife', this)"><i class="fa-solid fa-paw"></i> Wildlife</button>
+  </div>
+
+  <div class="vlogs-grid" id="vlogsGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- INDIA DESTINATIONS -->
+<section class="section india-section" id="destinations-section">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Explore locally</p>
+      <h2 class="section-title">Incredible India</h2>
+    </div>
+    <a href="#" class="see-all">See all <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+
+  <div class="destinations-grid" id="indiaGrid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- WHY CHOOSE US / EXPERIENCES -->
+<section class="section" id="experiences">
+  <div class="section-header" style="justify-content:center;text-align:center;flex-direction:column;align-items:center;">
+    <p class="section-eyebrow">Why TripGo</p>
+    <h2 class="section-title">A smarter way to travel</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>Secure Booking</h3>
+      <p>End-to-end encrypted payments &amp; instant confirmation on every reservation.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+      <h3>24/7 Support</h3>
+      <p>Real humans, in 12 languages, ready whenever your trip needs a helping hand.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+      <h3>Best Price Promise</h3>
+      <p>Find it cheaper elsewhere? We'll match the price and refund the difference.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+      <h3>Eco Stays</h3>
+      <p>Filter sustainable, low-impact properties that give back to local communities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS BANNER -->
+<section class="deals-banner">
+  <div class="deals-content">
+    <p class="deals-eyebrow">Limited Time</p>
+    <h2>Save up to <span class="highlight">40%</span> on weekend stays</h2>
+    <p>Book by Sunday midnight. No coupon needed.</p>
+    <button class="btn-primary large" onclick="showToast('Deal applied! Discount reflected at checkout.')">Grab the Deal</button>
+  </div>
+  <div class="deals-img"></div>
+</section>
+
+<!-- VIRTUAL TOUR TEASER -->
+<section class="section">
+  <div class="virtual-tour-card">
+    <div class="vt-text">
+      <p class="section-eyebrow">New Feature</p>
+      <h2>Explore rooms before you book</h2>
+      <p>Take a 360° virtual tour of our partner hotels — right from your browser.</p>
+      <button class="btn-primary" onclick="showToast('Virtual tours launching soon!')"><i class="fa-solid fa-camera-retro"></i> Start Virtual Tour</button>
+    </div>
+    <div class="vt-img"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div>
+      <h2>Travel inspiration, delivered weekly</h2>
+      <p>Hidden gems, exclusive deals, and curated guides — straight to your inbox.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" id="newsEmail" placeholder="your@email.com" required />
+      <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-name">TripGo</span>
+      <p>Your world-class travel companion. We search, you save.</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Investor Relations</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Earn with Us</h4>
+      <a href="#">Become an Affiliate</a>
+      <a href="#">List Your Property</a>
+      <a href="#">Advertise</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Customer Support</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Cyber Security</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get the App</h4>
+      <button class="app-btn"><i class="fa-brands fa-apple"></i> App Store</button>
+      <button class="app-btn"><i class="fa-brands fa-google-play"></i> Google Play</button>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 TripGo. All rights reserved.</p>
+    <p>Made with <i class="fa-solid fa-heart" style="color:#e11d48"></i> for travellers worldwide.</p>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeModalOut(event,'loginModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    <h2>Welcome back</h2>
+    <p class="modal-sub">Sign in to your TripGo account</p>
+    <input type="email" id="loginEmail" placeholder="Email address" class="modal-input" />
+    <input type="password" id="loginPwd" placeholder="Password" class="modal-input" />
+    <button class="btn-primary full" onclick="handleLogin()">Sign In</button>
+    <p class="modal-alt">Don't have an account? <a href="#" onclick="openModal('registerModal');closeModal('loginModal')">Sign up</a></p>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal" onclick="closeModalOut(event,'registerModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    <h2>Create Account</h2>
+    <p class="modal-sub">Join millions of happy travellers</p>
+    <input type="text" id="regName" placeholder="Full name" class="modal-input" />
+    <input type="email" id="regEmail" placeholder="Email address" class="modal-input" />
+    <input type="password" id="regPwd" placeholder="Password" class="modal-input" />
+    <button class="btn-primary full" onclick="handleRegister()">Create Account</button>
+    <p class="modal-alt">Already have an account? <a href="#" onclick="openModal('loginModal');closeModal('registerModal')">Sign in</a></p>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal" onclick="closeModalOut(event,'bookingModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookingModal')">×</button>
+    <h2 id="bookingHotelName">Hotel Name</h2>
+    <p class="modal-sub" id="bookingHotelLocation"></p>
+    <div class="booking-price-row">
+      <span id="bookingPrice"></span>
+      <span class="per-night">/ night</span>
+    </div>
+    <input type="text" id="bkName" placeholder="Your full name" class="modal-input" />
+    <input type="email" id="bkEmail" placeholder="Email address" class="modal-input" />
+    <input type="date" id="bkCheckin" class="modal-input" />
+    <input type="date" id="bkCheckout" class="modal-input" />
+    <input type="number" id="bkGuests" min="1" max="10" value="2" placeholder="Guests" class="modal-input" />
+    <button class="btn-primary full" onclick="confirmBooking()">Confirm Booking</button>
+  </div>
+</div>
+
+<!-- TRIP DETAILS MODAL -->
+<div class="modal-overlay" id="tripModal" onclick="closeModalOut(event,'tripModal')">
+  <div class="modal trip-modal-content">
+    <button class="modal-close" onclick="closeModal('tripModal')">×</button>
+    <div id="tripDetailContent"></div>
+  </div>
+</div>
+
+<!-- VLOG PLAYER MODAL -->
+<div class="modal-overlay vlog-modal" id="vlogModal" onclick="closeModalOut(event,'vlogModal')">
+  <div class="modal vlog-player">
+    <button class="modal-close" onclick="closeVlog()">×</button>
+    <div class="vlog-player-frame" id="vlogFrame"></div>
+    <div class="vlog-player-info">
+      <h2 id="vlogTitle">Loading...</h2>
+      <p id="vlogChannel" class="modal-sub"></p>
+    </div>
+  </div>
+</div>
+
+<!-- FAVORITES MODAL -->
+<div class="modal-overlay" id="favoritesModal" onclick="closeModalOut(event,'favoritesModal')">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('favoritesModal')">×</button>
+    <h2><i class="fa-solid fa-heart" style="color:var(--red)"></i> Your Favorites</h2>
+    <p class="modal-sub">Stays you've saved for later</p>
+    <div id="favoritesList" class="favorites-list"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
