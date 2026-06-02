@@ -1,0 +1,32 @@
+{
+  "app": { "name": "TripGo" },
+  "nav": {
+    "home": "الرئيسية",
+    "hotels": "الفنادق",
+    "tours": "جولات 360°",
+    "reels": "ريلز",
+    "dashboard": "لوحة المستخدم",
+    "aiPlanner": "مخطط بالذكاء الاصطناعي",
+    "aiAssistant": "مساعد بالذكاء الاصطناعي",
+    "admin": "الإدارة",
+    "bookings": "الحجوزات",
+    "signIn": "تسجيل الدخول",
+    "createAccount": "إنشاء حساب",
+    "logout": "تسجيل الخروج"
+  },
+  "lang": { "label": "اللغة", "search": "ابحث عن لغة…", "auto": "تلقائي" },
+  "common": { "loading": "جارٍ التحميل…", "back": "رجوع", "fullscreen": "ملء الشاشة" },
+  "tours": { "title": "جولات افتراضية 360°", "searchPlaceholder": "ابحث عن وجهة…", "areas": "المناطق" },
+  "reels": {
+    "title": "ريلز السفر",
+    "subtitle": "اسحب / مرر للاستكشاف",
+    "trending": "الأكثر رواجًا",
+    "recommended": "موصى به",
+    "muted": "كتم",
+    "sound": "صوت",
+    "save": "حفظ",
+    "share": "مشاركة",
+    "follow": "متابعة"
+  }
+}
+

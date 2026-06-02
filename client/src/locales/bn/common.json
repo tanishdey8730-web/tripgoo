@@ -1,0 +1,32 @@
+{
+  "app": { "name": "TripGo" },
+  "nav": {
+    "home": "হোম",
+    "hotels": "হোটেল",
+    "tours": "360° ট্যুর",
+    "reels": "রিলস",
+    "dashboard": "ড্যাশবোর্ড",
+    "aiPlanner": "AI প্ল্যানার",
+    "aiAssistant": "AI অ্যাসিস্ট্যান্ট",
+    "admin": "অ্যাডমিন",
+    "bookings": "বুকিং",
+    "signIn": "সাইন ইন",
+    "createAccount": "অ্যাকাউন্ট তৈরি করুন",
+    "logout": "লগ আউট"
+  },
+  "lang": { "label": "ভাষা", "search": "ভাষা খুঁজুন…", "auto": "অটো" },
+  "common": { "loading": "লোড হচ্ছে…", "back": "ফিরে যান", "fullscreen": "ফুলস্ক্রিন" },
+  "tours": { "title": "360° ভার্চুয়াল ট্যুর", "searchPlaceholder": "গন্তব্য খুঁজুন…", "areas": "এলাকা" },
+  "reels": {
+    "title": "ট্রাভেল রিলস",
+    "subtitle": "এক্সপ্লোর করতে স্বাইপ / স্ক্রল করুন",
+    "trending": "ট্রেন্ডিং",
+    "recommended": "রিকমেন্ডেড",
+    "muted": "মিউট",
+    "sound": "সাউন্ড",
+    "save": "সেভ",
+    "share": "শেয়ার",
+    "follow": "ফলো"
+  }
+}
+

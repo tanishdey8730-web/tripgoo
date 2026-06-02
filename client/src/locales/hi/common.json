@@ -1,0 +1,32 @@
+{
+  "app": { "name": "TripGo" },
+  "nav": {
+    "home": "होम",
+    "hotels": "होटल",
+    "tours": "360° टूर",
+    "reels": "रील्स",
+    "dashboard": "डैशबोर्ड",
+    "aiPlanner": "AI प्लानर",
+    "aiAssistant": "AI असिस्टेंट",
+    "admin": "एडमिन",
+    "bookings": "बुकिंग्स",
+    "signIn": "साइन इन",
+    "createAccount": "अकाउंट बनाएं",
+    "logout": "लॉग आउट"
+  },
+  "lang": { "label": "भाषा", "search": "भाषा खोजें…", "auto": "ऑटो" },
+  "common": { "loading": "लोड हो रहा है…", "back": "वापस", "fullscreen": "फुलस्क्रीन" },
+  "tours": { "title": "360° वर्चुअल टूर", "searchPlaceholder": "डेस्टिनेशन खोजें…", "areas": "एरिया" },
+  "reels": {
+    "title": "ट्रैवल रील्स",
+    "subtitle": "एक्सप्लोर करने के लिए स्वाइप / स्क्रॉल करें",
+    "trending": "ट्रेंडिंग",
+    "recommended": "सिफारिश",
+    "muted": "म्यूट",
+    "sound": "साउंड",
+    "save": "सेव",
+    "share": "शेयर",
+    "follow": "फॉलो"
+  }
+}
+

@@ -1,0 +1,32 @@
+{
+  "app": { "name": "TripGo" },
+  "nav": {
+    "home": "ホーム",
+    "hotels": "ホテル",
+    "tours": "360°ツアー",
+    "reels": "リール",
+    "dashboard": "ダッシュボード",
+    "aiPlanner": "AIプランナー",
+    "aiAssistant": "AIアシスタント",
+    "admin": "管理",
+    "bookings": "予約",
+    "signIn": "ログイン",
+    "createAccount": "アカウント作成",
+    "logout": "ログアウト"
+  },
+  "lang": { "label": "言語", "search": "言語を検索…", "auto": "自動" },
+  "common": { "loading": "読み込み中…", "back": "戻る", "fullscreen": "全画面" },
+  "tours": { "title": "360°バーチャルツアー", "searchPlaceholder": "目的地を検索…", "areas": "エリア" },
+  "reels": {
+    "title": "トラベルリール",
+    "subtitle": "スワイプ / スクロールで探索",
+    "trending": "トレンド",
+    "recommended": "おすすめ",
+    "muted": "ミュート",
+    "sound": "サウンド",
+    "save": "保存",
+    "share": "共有",
+    "follow": "フォロー"
+  }
+}
+

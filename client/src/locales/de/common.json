@@ -1,0 +1,32 @@
+{
+  "app": { "name": "TripGo" },
+  "nav": {
+    "home": "Start",
+    "hotels": "Hotels",
+    "tours": "360°-Touren",
+    "reels": "Reels",
+    "dashboard": "Dashboard",
+    "aiPlanner": "KI-Planer",
+    "aiAssistant": "KI-Assistent",
+    "admin": "Admin",
+    "bookings": "Buchungen",
+    "signIn": "Anmelden",
+    "createAccount": "Konto erstellen",
+    "logout": "Abmelden"
+  },
+  "lang": { "label": "Sprache", "search": "Sprache suchen…", "auto": "Auto" },
+  "common": { "loading": "Wird geladen…", "back": "Zurück", "fullscreen": "Vollbild" },
+  "tours": { "title": "360° Virtuelle Touren", "searchPlaceholder": "Ziel suchen…", "areas": "Bereiche" },
+  "reels": {
+    "title": "Travel Reels",
+    "subtitle": "Wischen / scrollen zum Entdecken",
+    "trending": "Trending",
+    "recommended": "Empfohlen",
+    "muted": "Stumm",
+    "sound": "Ton",
+    "save": "Speichern",
+    "share": "Teilen",
+    "follow": "Folgen"
+  }
+}
+
